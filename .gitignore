@@ -1,0 +1,16 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+
+# node
+node_modules/
+.next/
+
+# secrets
+.env
+.env.*
+!.env.example

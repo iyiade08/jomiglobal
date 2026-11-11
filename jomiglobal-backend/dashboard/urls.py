@@ -1,0 +1,61 @@
+from django.urls import path
+
+from .views import (
+   DashboardCategoryDetailView,
+DashboardCategoryListCreateView,
+    DashboardOrderDetailView,
+    DashboardOrderListView,
+    DashboardOverviewView,
+    DashboardProductDetailView,
+    DashboardProductImageDetailView,
+    DashboardProductImageListCreateView,
+    DashboardProductListCreateView,
+)
+
+urlpatterns = [
+    path(
+        "overview/",
+        DashboardOverviewView.as_view(),
+        name="dashboard-overview",
+    ),
+    path(
+        "orders/",
+        DashboardOrderListView.as_view(),
+        name="dashboard-orders",
+    ),
+    path(
+        "orders/<uuid:public_id>/",
+        DashboardOrderDetailView.as_view(),
+        name="dashboard-order-detail",
+    ),
+   path(
+    "categories/",
+    DashboardCategoryListCreateView.as_view(),
+    name="dashboard-categories",
+),
+path(
+    "categories/<int:id>/",
+    DashboardCategoryDetailView.as_view(),
+    name="dashboard-category-detail",
+),
+    path(
+        "products/",
+        DashboardProductListCreateView.as_view(),
+        name="dashboard-products",
+    ),
+    path(
+        "products/<int:id>/",
+        DashboardProductDetailView.as_view(),
+        name="dashboard-product-detail",
+    ),
+    path(
+        "products/<int:product_id>/images/",
+        DashboardProductImageListCreateView.as_view(),
+        name="dashboard-product-images",
+    ),
+    path(
+        "products/<int:product_id>/images/<int:id>/",
+        DashboardProductImageDetailView.as_view(),
+        name="dashboard-product-image-detail",
+    ),
+]
