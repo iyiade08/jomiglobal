@@ -158,7 +158,7 @@ export default function JomiXPage() {
       productId: product.id,
       slug: product.slug,
       name: product.name,
-      price: Number(product.price),
+      price: String(product.price),
       imageUrl: product.primary_image?.image_url ?? "",
     });
   }
@@ -325,7 +325,11 @@ export default function JomiXPage() {
                   </div>
 
                   <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ad7000]">
-                    {product.category.name}
+                    {product.category ? (
+                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#ad7000]">
+                        {product.category.name}
+                      </p>
+                    ) : null}
                   </p>
 
                   {product.short_description ? (
