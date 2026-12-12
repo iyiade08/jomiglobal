@@ -10,8 +10,8 @@ Jomi Global is a full-stack commerce application for fragrances and luxury acces
 
 | Storefront | Product page | Admin dashboard |
 | --- | --- | --- |
-| <img src="<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bce0f4f7-75d2-4608-b6eb-af0011c4b104" />
-" width="300" /> | <img src="<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/272d1407-040b-4958-8c8b-2be524e97b6f" />
+| <img src="<img width="1920" height="1080" alt="image" src="<img width="1871" height="895" alt="Screenshot (3795)" src="https://github.com/user-attachments/assets/b61b2d1d-cd3b-48c6-a8c6-7f53f02c5542" />" />
+" width="300" /> | <img src="<img width="1920" height="1080" alt="image" src="<img width="1837" height="857" alt="Screenshot (3796)" src="https://github.com/user-attachments/assets/2f03b278-9dbd-42cd-ba72-211126f0b985" />" />
 " width="300" /> 
 
 ## Technology stack
