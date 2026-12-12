@@ -1,6 +1,18 @@
 # Jomi Global
 
-Jomi Global is a full-stack commerce application for fragrances and luxury accessories. The project combines a Next.js storefront and administration interface with a Django REST Framework API.
+Jomi Global is a full-stack commerce application for fragrances and luxury accessories. It combines a Next.js storefront and administration interface with a Django REST Framework API.
+
+**Demo:** https://jomi-global.vercel.app
+
+> **Project status:** Freelance client project (Aug 2026 to Nov 2026). The demo deployment uses placeholder product data and images. Production launch is pending.
+
+## Screenshots
+
+| Storefront | Product page | Admin dashboard |
+| --- | --- | --- |
+| <img src="<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bce0f4f7-75d2-4608-b6eb-af0011c4b104" />
+" width="300" /> | <img src="<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/272d1407-040b-4958-8c8b-2be524e97b6f" />
+" width="300" /> 
 
 ## Technology stack
 
@@ -11,8 +23,33 @@ Jomi Global is a full-stack commerce application for fragrances and luxury acces
 | Database | PostgreSQL through `DATABASE_URL` (SQLite can be used locally) |
 | Payments | Paystack |
 | Static hosting support | WhiteNoise |
-| Frontend hosting | Vercel-compatible |
+| Frontend hosting | Vercel |
 | Backend serving | ASGI/WSGI plus Gunicorn |
+
+## Features
+
+- Product catalog with category, type, brand, gender, material, price, featured, and pagination filters
+- Product detail pages, cart, wishlist, checkout, tracking, and customer account views
+- Session-based registration and login with email as the unique login identifier
+- CSRF-protected authentication and state-changing API operations
+- Paystack initialization and server-side payment verification
+- Guest WhatsApp checkout and order tracking
+- Staff-only dashboard for products, categories, orders, stock, and overview statistics
+- Django admin for backend data management
+
+## Architecture
+
+The frontend communicates with the backend through same-origin paths such as `/api/catalog/products/`. Next.js rewrites these paths to `DJANGO_API_URL`, which keeps CSRF and session-cookie handling on the same browser origin.
+
+```text
+Browser
+  -> Next.js route /api/*
+  -> Next.js rewrite
+  -> Django REST API
+  -> PostgreSQL or SQLite
+```
+
+Authentication uses Django sessions rather than bearer tokens. The backend exposes a CSRF token endpoint, and the frontend obtains this token before POST, PATCH, and DELETE requests.
 
 ## Repository layout
 
@@ -33,31 +70,6 @@ jomiglobal/
     └── config/                # Django settings and root routing
 ```
 
-## Features
-
-- Product catalog with category, type, brand, gender, material, price, featured, and pagination filters
-- Product detail pages, cart, wishlist, checkout, tracking, and customer account views
-- Session-based registration and login with email as the unique login identifier
-- CSRF-protected authentication and state-changing API operations
-- Paystack initialization and server-side payment verification
-- Guest WhatsApp checkout and order tracking
-- Staff-only dashboard for products, categories, orders, stock, and overview statistics
-- Django admin for backend data management
-
-## Architecture
-
-The frontend communicates with the backend through same-origin paths such as `/api/catalog/products/`. In local development, Next.js rewrites these paths to `DJANGO_API_URL`; this keeps CSRF and session-cookie handling on the same browser origin.
-
-```text
-Browser
-  -> Next.js route /api/*
-  -> Next.js rewrite
-  -> Django REST API
-  -> PostgreSQL or SQLite
-```
-
-Authentication uses Django sessions rather than bearer tokens. The backend exposes a CSRF token endpoint, and the frontend obtains this token before POST, PATCH, and DELETE requests.
-
 ## Prerequisites
 
 - Node.js 20.9 or newer and npm
@@ -67,7 +79,7 @@ Authentication uses Django sessions rather than bearer tokens. The backend expos
 
 ## Local setup
 
-### 1. Clone and configure the backend
+### 1. Backend
 
 From the repository root:
 
@@ -109,7 +121,7 @@ python manage.py runserver 127.0.0.1:8000
 
 The API health endpoint is `http://127.0.0.1:8000/health/`.
 
-### 2. Configure and start the frontend
+### 2. Frontend
 
 Open a second terminal:
 
@@ -194,13 +206,6 @@ npm run lint
 npm run build
 ```
 
-These commands currently reveal areas that need work before a production release:
-
-- `npm run lint` reports React effect synchronization errors and other warnings
-- `npm run build` currently stops at a framework security advisory for the pinned Next.js version
-- Django application test modules are currently placeholders and contain no behavioral tests
-- No continuous-integration or deployment configuration is included
-
 ## Production deployment
 
 ### Backend
@@ -232,14 +237,12 @@ Cross-domain production deployments require the frontend and backend domains to 
 
 ### Frontend
 
-Set `DJANGO_API_URL` to the public backend origin and set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the production WhatsApp number. Deploy with a Node-compatible Next.js host or Vercel. Next.js rewrites server-side `/api/*` requests to Django; the frontend does not expose Django credentials.
+Set `DJANGO_API_URL` to the public backend origin and set `NEXT_PUBLIC_WHATSAPP_NUMBER` to the production WhatsApp number. Deploy to Vercel or another Node-compatible Next.js host. Next.js rewrites server-side `/api/*` requests to Django, so the frontend does not expose Django credentials.
 
-## Security and operational notes
+## Roadmap
 
-- **Rotate credentials** that have been shared or committed accidentally, including database passwords and Paystack keys. Replace Django's `DJANGO_SECRET_KEY` if it has left the deployment environment.
-- Upgrade the pinned Next.js release before production because the framework currently blocks build completion under its security advisory.
-- Add webhook verification for Paystack where possible. Browser verification is suitable for user feedback but should not be the only source for irreversible payment operations.
-- Add rate limiting and monitoring for public order creation and order tracking.
-- Product and category image URLs are external values rather than uploaded files; configure image hosting and validation before production use.
-- Cart and wishlist data are browser-persisted and are not an authoritative inventory or order record.
-
+- Paystack webhook verification in addition to browser verification
+- Rate limiting and monitoring for public order creation and order tracking
+- Automated backend and frontend tests, plus CI
+- Image upload and validation for product and category images
+- Server-side cart and inventory reservation
