@@ -172,7 +172,6 @@ export default function JomiXPage() {
       imageUrl: product.primary_image?.image_url ?? "",
     });
   }
-
   return (
     <main className="bg-white text-[#20160f]">
       <section
